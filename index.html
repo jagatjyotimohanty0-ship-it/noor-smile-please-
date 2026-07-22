@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Good Morning Baby ❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ff9ecf,#9fdcff);
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+padding:20px;
+}
+
+.card{
+width:100%;
+max-width:700px;
+background:rgba(255,255,255,.15);
+backdrop-filter:blur(15px);
+border-radius:20px;
+padding:30px;
+color:white;
+text-align:center;
+box-shadow:0 10px 25px rgba(0,0,0,.2);
+}
+
+button{
+margin-top:25px;
+padding:14px 30px;
+border:none;
+border-radius:40px;
+cursor:pointer;
+font-size:18px;
+font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card" id="app">
+
+</div>
+
+<script>
+home();
+
+function home(){
+
+document.getElementById("app").innerHTML=`
+
+<h1>🌞 Good Morning Baby ❤️</h1>
+
+<p style="margin-top:20px;font-size:20px;line-height:1.8;">
+Aaj ka mission sirf ek hai...<br><br>
+Tumhari pyari si smile wapas lana. 😊🤍
+</p>
+
+<button onclick="scanner()">
+▶️ START SCAN
+</button>
+
+`;
+
+}
+function scanner(){
+
+document.getElementById("app").innerHTML=`
+
+<h1>🤖 Smile Scanner</h1>
+
+<p style="font-size:20px;line-height:2;">
+
+Smile Scanner Starting...<br><br>
+
+█░░░░░░░░░ 10%<br>
+Tumhari profile search ho rahi hai... 👀<br><br>
+
+████░░░░░░ 40%<br>
+Secret information collect ho rahi hai... 🤫<br><br>
+
+███████░░░ 70%<br>
+Heart connection verify ho raha hai... ❤️<br><br>
+
+██████████ 100%<br>
+
+✅ Scan Complete!
+
+</p>
+
+<br>
+
+<button onclick="report()">
+📋 VIEW REPORT
+</button>
+
+`;
+
+}
+function report(){
+
+document.getElementById("app").innerHTML=`
+
+<h1>📋 FINAL REPORT</h1>
+
+<p style="font-size:20px;line-height:2;text-align:left;">
+
+👤 Name: Snoor ❤️<br><br>
+
+🌸 Status: Meri Sabse Favorite Person<br><br>
+
+✨ Cuteness Level: Infinite ♾️<br><br>
+
+🤍 Kindness Level: 100/100<br><br>
+
+😊 Smile Power:<br>
+Ek smile se mera pura din ban jata hai.<br><br>
+
+💖 Special Talent:<br>
+Bina permission mera dil chura lena. 😤❤️
+
+</p>
+
+<br>
+
+<button onclick="criminal()">
+🚔 CHECK CRIMINAL RECORD
+</button>
+
+`;
+
+}
+function criminal(){
+
+document.getElementById("app").innerHTML=`
+
+<h1>🚔 LOVE POLICE DATABASE</h1>
+
+<p style="font-size:20px;line-height:2;text-align:left;">
+
+❤️ Crime Detected: Dil Chori<br><br>
+
+👤 Prime Suspect: Snoor 🤭<br><br>
+
+🥺 Victim: Jagat<br><br>
+
+📄 Evidence:<br>
+
+• Cute Smile 😊<br>
+• Innocent Face 🥺<br>
+• Beautiful Eyes ✨<br><br>
+
+⚖️ Punishment:<br>
+
+❤️ Lifetime mere saath rehna.<br><br>
+
+🚫 No Bail.<br>
+🚫 No Escape.<br>
+
+🤍 Only Love.
+
+</p>
+
+<br>
+
+<button onclick="findings()">
+❤️ NEXT
+</button>
+
+`;
+
+}
+function findings(){
+
+document.getElementById("app").innerHTML=`
+
+<h1>❤️ EXTRA FINDINGS</h1>
+
+<p style="font-size:20px;line-height:2;text-align:left;">
+
+❤️ Heartbeat: Fast<br>
+Reason: Snoor detected. 🤭<br><br>
+
+🏡 Safe Place Found:<br>
+→ Mere dil mein. 🤍<br><br>
+
+💌 Secret Note:<br><br>
+
+Kabhi kabhi lagta hai...<br>
+Meri life ki sabse achhi notification tum thi. ❤️<br><br>
+
+Aur aaj bhi meri favourite person...<br>
+Meri favourite smile...<br>
+Sirf tum ho. 🥹🤍
+
+</p>
+
+<br>
+
+<button onclick="finalCheck()">
+🤭 ONE LAST CHECK
+</button>
+
+`;
+
+}
+function finalCheck(){
+
+document.getElementById("app").innerHTML=`
+
+<h1>😂 FINAL CHECK</h1>
+
+<p style="font-size:20px;line-height:2;text-align:left;">
+
+Checking...
+
+<br><br>
+
+Kya Snoor duniya ki sabse pyari ladki hai?
+
+<br><br>
+
+✅ YES<br>
+✅ YES<br>
+✅ YES
+
+<br><br>
+
+Searching another answer...
+
+<br><br>
+
+❌ Error!
+
+Aur koi option hi nahi mila. 😂❤️
+
+</p>
+
+<br>
+
+<button onclick="ending()">
+🙈 DON'T CLICK (VERY DANGEROUS)
+</button>
+
+`;
+
+}
+function ending(){
+
+document.getElementById("app").innerHTML=`
+
+<h1>🎉 YAYYYYY!! 🎉</h1>
+
+<div style="font-size:20px;line-height:2;text-align:left;">
+
+😂 Mujhe pata tha tum click karogi!
+
+<br><br>
+
+😊 Smile Detected Successfully ❤️
+
+<br><br>
+
+Mission Completed ✅
+
+<br><br>
+
+🌞 Good Morning Baby ☀️
+
+<br><br>
+
+Promise me...
+
+Aaj chahe kuch bhi ho,
+
+Smile karna mat bhoolna. 🥹
+
+<br><br>
+
+Kyuki tumhari ek smile...
+
+Mera pura din beautiful bana deti hai. ❤️
+
+<br><br>
+
+🤍 I Love You So Much,
+
+<b>Snoor.</b> 🌙
+
+</div>
+
+`;
+
+}
+</script>
+
+</body>
+</html>

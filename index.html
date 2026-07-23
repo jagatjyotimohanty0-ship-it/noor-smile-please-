@@ -16,7 +16,9 @@ font-family:Arial,sans-serif;
 
 body{
 background:linear-gradient(135deg,#ff9ecf,#9fdcff);
-display:flex;
+background-size:400% 400%;
+animation:bgMove 10s ease infinite;
+  display:flex;
 justify-content:center;
 align-items:center;
 min-height:100vh;
@@ -33,8 +35,21 @@ padding:30px;
 color:white;
 text-align:center;
 box-shadow:0 10px 25px rgba(0,0,0,.2);
+animation:fade .5s;
+}
+@keyframes fade{
+
+from{
+opacity:0;
+transform:translateY(20px);
 }
 
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
 button{
 margin-top:25px;
 padding:14px 30px;
@@ -43,8 +58,79 @@ border-radius:40px;
 cursor:pointer;
 font-size:18px;
 font-weight:bold;
+transition:.3s;
+background:white;
+color:#ff4f9b;
+button:hover{
+transform:scale(1.08);
+box-shadow:0 0 20px rgba(255,255,255,.8);
+}
+}
+.heart{
+position:fixed;
+bottom:-30px;
+font-size:20px;
+animation:float 6s linear forwards;
+pointer-events:none;
 }
 
+@keyframes float{
+
+from{
+transform:translateY(0);
+opacity:1;
+}
+
+to{
+transform:translateY(-110vh);
+opacity:0;
+}
+
+}
+@keyframes bgMove{
+
+0%{
+background-position:0% 50%;
+}
+
+50%{
+background-position:100% 50%;
+}
+
+100%{
+background-position:0% 50%;
+}
+
+}
+@keyframes pulse{
+
+0%,100%{
+transform:scale(1);
+}
+
+50%{
+transform:scale(1.08);
+}
+
+}
+
+.finalBtn{
+animation:pulse 1.5s infinite;
+}
+.petal{
+position:fixed;
+top:-30px;
+font-size:18px;
+pointer-events:none;
+animation:petalFall 8s linear forwards;
+}
+
+@keyframes petalFall{
+to{
+transform:translateY(110vh) rotate(360deg);
+opacity:0;
+}
+}
 </style>
 
 </head>
@@ -56,13 +142,23 @@ font-weight:bold;
 </div>
 
 <script>
-home();
+function show(html){
+document.getElementById("app").innerHTML=html;
+document.querySelector(".card").style.animation="none";
+document.querySelector(".card").offsetHeight;
+document.querySelector(".card").style.animation="fade .5s";
+}
+  home();
 
 function home(){
 
-document.getElementById("app").innerHTML=`
+show(`
 
 <h1>🌞 Good Morning Baby ❤️</h1>
+
+<h3 style="margin-top:15px;">
+😊 Welcome, Snoor
+</h3>
 
 <p style="margin-top:20px;font-size:20px;line-height:1.8;">
 Aaj ka mission sirf ek hai...<br><br>
@@ -73,46 +169,61 @@ Tumhari pyari si smile wapas lana. 😊🤍
 ▶️ START SCAN
 </button>
 
-`;
+`);
 
 }
 function scanner(){
 
-document.getElementById("app").innerHTML=`
+show(`
 
-<h1>🤖 Smile Scanner</h1>
+<h1 id="title">🤖 Smile Scanner</h1>
 
-<p style="font-size:20px;line-height:2;">
+<p id="scanText" style="font-size:20px;line-height:2;text-align:left;"></p>
 
-Smile Scanner Starting...<br><br>
+`;
+const titles=[
+"🔍 Searching...",
+"🤫 Collecting Secrets...",
+"❤️ Verifying Heart...",
+"✅ Scan Complete!"
+];
+const lines=[
+"█░░░░░░░░░ 10%<br>Tumhari profile search ho rahi hai... 👀<br><br>",
+"████░░░░░░ 40%<br>Secret information collect ho rahi hai... 🤫<br><br>",
+"███████░░░ 70%<br>Heart connection verify ho raha hai... ❤️<br><br>",
+"██████████ 100%<br>✅ Scan Complete!<br><br>"
+];
 
-█░░░░░░░░░ 10%<br>
-Tumhari profile search ho rahi hai... 👀<br><br>
+let i=0;
 
-████░░░░░░ 40%<br>
-Secret information collect ho rahi hai... 🤫<br><br>
+function next(){
 
-███████░░░ 70%<br>
-Heart connection verify ho raha hai... ❤️<br><br>
+if(i<lines.length){
+document.getElementById("title").innerHTML=titles[i];
+document.getElementById("scanText").innerHTML+=lines[i];
 
-██████████ 100%<br>
+i++;
 
-✅ Scan Complete!
+setTimeout(next,1000);
 
-</p>
+}else{
 
-<br>
-
+document.getElementById("scanText").innerHTML+=`
 <button onclick="report()">
 📋 VIEW REPORT
 </button>
+``);
 
-`;
+}
+
+}
+
+next();
 
 }
 function report(){
 
-document.getElementById("app").innerHTML=`
+show(`
 
 <h1>📋 FINAL REPORT</h1>
 
@@ -140,13 +251,12 @@ Bina permission mera dil chura lena. 😤❤️
 🚔 CHECK CRIMINAL RECORD
 </button>
 
-`;
+``);
 
 }
 function criminal(){
 
-document.getElementById("app").innerHTML=`
-
+show(`
 <h1>🚔 LOVE POLICE DATABASE</h1>
 
 <p style="font-size:20px;line-height:2;text-align:left;">
@@ -180,12 +290,12 @@ document.getElementById("app").innerHTML=`
 ❤️ NEXT
 </button>
 
-`;
+``);
 
 }
 function findings(){
 
-document.getElementById("app").innerHTML=`
+show(`
 
 <h1>❤️ EXTRA FINDINGS</h1>
 
@@ -214,12 +324,12 @@ Sirf tum ho. 🥹🤍
 🤭 ONE LAST CHECK
 </button>
 
-`;
+`);
 
 }
 function finalCheck(){
 
-document.getElementById("app").innerHTML=`
+show(`
 
 <h1>😂 FINAL CHECK</h1>
 
@@ -251,17 +361,16 @@ Aur koi option hi nahi mila. 😂❤️
 
 <br>
 
-<button onclick="ending()">
+<button class="finalBtn" onclick="ending()">
 🙈 DON'T CLICK (VERY DANGEROUS)
 </button>
 
-`;
+``);
 
 }
 function ending(){
 
-document.getElementById("app").innerHTML=`
-
+show(`
 <h1>🎉 YAYYYYY!! 🎉</h1>
 
 <div style="font-size:20px;line-height:2;text-align:left;">
@@ -302,9 +411,41 @@ Mera pura din beautiful bana deti hai. ❤️
 
 </div>
 
-`;
+``);
 
 }
+setInterval(function(){
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(15+Math.random()*20)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),6000);
+
+},700);
+setInterval(()=>{
+
+let p=document.createElement("div");
+
+p.className="petal";
+
+p.innerHTML="🌹";
+
+p.style.left=Math.random()*100+"vw";
+
+document.body.appendChild(p);
+
+setTimeout(()=>p.remove(),8000);
+
+},1500);
 </script>
 
 </body>
